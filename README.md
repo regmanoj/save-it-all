@@ -213,5 +213,3 @@ cd saveit-extension && npm run lint
 ---
 
 ## License
-
-MIT
