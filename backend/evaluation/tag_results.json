@@ -1,0 +1,152 @@
+[
+  {
+    "id": "solid-state-batteries",
+    "reference_tags": [
+      "batteries",
+      "dendrites",
+      "energy storage",
+      "manufacturing",
+      "solid state batteries"
+    ],
+    "extracted_tags": [
+      "solid-state",
+      "solid-state batteries",
+      "cell",
+      "electrolyte",
+      "cells",
+      "charging",
+      "devices",
+      "high",
+      "liquid",
+      "small"
+    ],
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  {
+    "id": "rust-1-80",
+    "reference_tags": [
+      "async",
+      "compiler",
+      "open source",
+      "programming languages",
+      "rust"
+    ],
+    "extracted_tags": [
+      "rust",
+      "compile times",
+      "language",
+      "project",
+      "team",
+      "async",
+      "changes",
+      "compiler",
+      "describe",
+      "growth"
+    ],
+    "jaccard": 0.25,
+    "precision": 0.3,
+    "recall": 0.6
+  },
+  {
+    "id": "remote-work-study",
+    "reference_tags": [
+      "knowledge work",
+      "office policy",
+      "productivity",
+      "remote work",
+      "retention"
+    ],
+    "extracted_tags": [
+      "days",
+      "office",
+      "teams",
+      "study",
+      "effect",
+      "employees",
+      "policy",
+      "changes",
+      "company",
+      "little"
+    ],
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  {
+    "id": "urban-tree-canopy",
+    "reference_tags": [
+      "cities",
+      "climate adaptation",
+      "public health",
+      "tree canopy",
+      "urban heat"
+    ],
+    "extracted_tags": [
+      "canopy",
+      "planting",
+      "shade",
+      "trees",
+      "cities",
+      "programmes",
+      "planting programmes",
+      "counting",
+      "heat",
+      "neighbourhoods"
+    ],
+    "jaccard": 0.0714,
+    "precision": 0.1,
+    "recall": 0.2
+  },
+  {
+    "id": "sleep-memory",
+    "reference_tags": [
+      "consolidation",
+      "hippocampus",
+      "memory",
+      "neuroscience",
+      "sleep"
+    ],
+    "extracted_tags": [
+      "participants",
+      "replays",
+      "sleep",
+      "slow-wave sleep",
+      "learning",
+      "replay",
+      "brain",
+      "night",
+      "patients",
+      "protect"
+    ],
+    "jaccard": 0.0714,
+    "precision": 0.1,
+    "recall": 0.2
+  },
+  {
+    "id": "open-source-funding",
+    "reference_tags": [
+      "funding",
+      "governance",
+      "maintainers",
+      "open source",
+      "security"
+    ],
+    "extracted_tags": [
+      "rather",
+      "projects",
+      "companies",
+      "maintainers",
+      "created",
+      "ecosystem",
+      "funding",
+      "maintenance",
+      "pay",
+      "security"
+    ],
+    "jaccard": 0.25,
+    "precision": 0.3,
+    "recall": 0.6
+  }
+]

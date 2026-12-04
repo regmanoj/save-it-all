@@ -18,7 +18,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         try {
           const iframeDoc = activeElement.contentWindow?.document;
           selectedText = iframeDoc?.getSelection()?.toString() || "";
-        } catch (err) {
+        } catch {
           console.warn(
             "Could not access iframe due to cross-origin restrictions."
           );

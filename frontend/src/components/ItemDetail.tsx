@@ -11,6 +11,7 @@ interface ItemDetailProps {
   note: string;
   image_url: string;
   handleSummary: () => Promise<void>;
+  isSummarising?: boolean;
 }
 
 export default function ItemDetail({
@@ -23,6 +24,7 @@ export default function ItemDetail({
   image_url,
   note,
   handleSummary,
+  isSummarising = false,
 }: ItemDetailProps) {
   return (
     <div>
@@ -51,7 +53,9 @@ export default function ItemDetail({
           </a>
 
           {summary == "" ? (
-            <Button onClick={handleSummary}>Summarise</Button>
+            <Button onClick={handleSummary} disabled={isSummarising}>
+              {isSummarising ? "Summarising…" : "Summarise"}
+            </Button>
           ) : null}
         </div>
       </div>

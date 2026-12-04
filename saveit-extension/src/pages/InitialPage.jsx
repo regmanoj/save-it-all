@@ -1,4 +1,4 @@
-﻿import { use, useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import CloseLight from "../assets/Close_L.svg";
 import { useNavigate } from "react-router-dom";
 import AppBar from "../components/AppBar";
@@ -10,8 +10,6 @@ export default function InitialPage() {
   const [tabInfo, setTabInfo] = useState(null);
   const [tagInput, setTagInput] = useState("");
   const [tags, setTags] = useState([]);
-
-  const [isLoading, setIsLoading] = useState(false);
 
   const [note, setNote] = useState("");
 
@@ -153,8 +151,7 @@ export default function InitialPage() {
   };
 
   return (
-    !isLoading && (
-      <div className="w-[400px]  p-[20px] m-auto border-2">
+    <div className="w-[400px]  p-[20px] m-auto border-2">
         <AppBar />
 
         <section className="font-body link-info mb-4">
@@ -301,6 +298,5 @@ export default function InitialPage() {
           </form>
         </section>
       </div>
-    )
-  );
-}
+    );
+  }

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "solid-state-batteries",
+    "title": "The slow road to solid-state batteries",
+    "method": "extractive",
+    "summary": "Solid-state batteries replace the liquid electrolyte in a lithium-ion cell with a solid material such as a sulfide or an oxide. Lithium metal anodes tend to grow dendrites through the solid electrolyte, which can short the cell after repeated charging. Analysts expect solid-state cells to appear first in premium electric vehicles and medical devices, where a high price is easier to absorb.",
+    "tags": [
+      "solid-state",
+      "solid-state-batteries",
+      "cell",
+      "electrolyte",
+      "cells",
+      "charging",
+      "devices",
+      "high"
+    ],
+    "rouge1": 0.3186,
+    "rouge2": 0.1261,
+    "rougeL": 0.3009
+  },
+  {
+    "id": "rust-1-80",
+    "title": "Rust 1.80: smaller changes, steadier tooling",
+    "method": "extractive",
+    "summary": "The Rust team released version 1.80 of the language and its toolchain this week. The release notes also describe new cargo warnings for dependencies that declare an edition older than the project itself. The team says async closures remain the largest outstanding language feature, with design work still under review.",
+    "tags": [
+      "rust",
+      "compile-times",
+      "language",
+      "project",
+      "team",
+      "async",
+      "changes",
+      "compiler"
+    ],
+    "rouge1": 0.2118,
+    "rouge2": 0.0723,
+    "rougeL": 0.1667
+  },
+  {
+    "id": "remote-work-study",
+    "title": "What a three-day office mandate actually changed",
+    "method": "extractive",
+    "summary": "A two-year study of a large technology company found that requiring employees to attend the office three days a week had little effect on measured productivity. Junior employees reported fewer opportunities to learn by observing colleagues, although the study could not link that finding to measurable changes in promotion rates. Managers interviewed for the study said the hardest part was not designing the policy but explaining why it was needed.",
+    "tags": [
+      "days",
+      "office",
+      "teams",
+      "study",
+      "effect",
+      "employees",
+      "policy",
+      "changes"
+    ],
+    "rouge1": 0.354,
+    "rouge2": 0.1081,
+    "rougeL": 0.2655
+  },
+  {
+    "id": "urban-tree-canopy",
+    "title": "Why cities are counting their trees",
+    "method": "extractive",
+    "summary": "City governments are expanding tree planting programmes as summer heat intensifies. Young trees need years of watering and care before they provide meaningful shade, and maintenance budgets are often cut before the canopy matures. Species must be chosen for a warmer climate, and some cities are planting more drought-tolerant varieties to avoid losing trees in dry summers.",
+    "tags": [
+      "canopy",
+      "planting",
+      "shade",
+      "trees",
+      "cities",
+      "programmes",
+      "planting-programmes",
+      "counting"
+    ],
+    "rouge1": 0.3711,
+    "rouge2": 0.1684,
+    "rougeL": 0.268
+  },
+  {
+    "id": "sleep-memory",
+    "title": "How sleep files away the day",
+    "method": "extractive",
+    "summary": "Studies using electrodes implanted in epilepsy patients have captured these replay events directly, showing that the sequence of neurons activated during learning is repeated at compressed speed during sleep. Disrupting slow-wave sleep, for example with quiet sounds timed to specific brain rhythms, reduces memory for facts learned the previous day. The practical advice that follows from the research is unglamorous: protect regular sleep, especially in the first half of the night, when slow-wave sleep is concentrated.",
+    "tags": [
+      "participants",
+      "replays",
+      "sleep",
+      "slow-wave-sleep",
+      "learning",
+      "replay",
+      "brain",
+      "night"
+    ],
+    "rouge1": 0.3559,
+    "rouge2": 0.1034,
+    "rougeL": 0.2034
+  },
+  {
+    "id": "open-source-funding",
+    "title": "The quiet crisis in open-source maintenance",
+    "method": "extractive",
+    "summary": "A survey of maintainers of widely used projects found that a third had considered quitting in the past year because of burnout, abuse from users or a lack of funding. A few foundations now employ maintainers directly and pay for security audits, although their budgets cover only a fraction of the ecosystem. Some companies have responded by assigning engineers to upstream projects they rely on, which maintainers say is more useful than donations because it shares the work rather than just the cost.",
+    "tags": [
+      "rather",
+      "projects",
+      "companies",
+      "maintainers",
+      "created",
+      "ecosystem",
+      "funding",
+      "maintenance"
+    ],
+    "rouge1": 0.224,
+    "rouge2": 0.0175,
+    "rougeL": 0.144
+  }
+]
