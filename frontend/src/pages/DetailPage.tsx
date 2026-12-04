@@ -25,6 +25,7 @@ export default function DetailPage() {
     content_type: string;
     content: string;
     og_preview_image: string;
+    status?: string;
   }
 
   // state for data
@@ -33,6 +34,8 @@ export default function DetailPage() {
   const [isUpdateClicked, setIsUpdateClicked] = useState(false);
 
   const [noteContent, setNoteContent] = useState<string>("");
+
+  const [isSummarising, setIsSummarising] = useState(false);
 
   const handleClick = () => {
     setIsUpdateClicked((prev) => !prev);
@@ -89,32 +92,47 @@ export default function DetailPage() {
     };
 
     fetchData();
-  }, [_id]);
+  }, [_id, token]);
 
-  // calls summary endpoint which summarises and saves the data to the database, and fetches the latest data from another endpoint and updating the data using setData() with the latest data.
+  // Kicks off AI enrichment (Celery) and polls until the summary is stored.
+  // Enrichment is asynchronous, so a single immediate refetch would always
+  // return the old, empty summary.
   const handleSummary = async () => {
+    if (!_id) return;
+    setIsSummarising(true);
     try {
-      await fetch(`http://localhost:5000/api/analyze/${_id}`, {
+      const res = await fetch(`http://localhost:5000/api/analyze/${_id}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
       });
-      const updatedData = await fetch(
-        `http://localhost:5000/api/links/${_id}`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-      const updatedJson = await updatedData.json();
-      setData(updatedJson);
+      if (!res.ok) {
+        throw new Error(`Failed to start analysis (${res.status})`);
+      }
+
+      for (let attempt = 0; attempt < 15; attempt++) {
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+        const latest = await fetch(
+          `http://localhost:5000/api/links/${_id}`,
+          {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+        if (!latest.ok) continue;
+        const latestJson: LinkData = await latest.json();
+        setData(latestJson);
+        if (latestJson.summary || latestJson.status === "failed") break;
+      }
     } catch (error) {
       console.error("Error fetching data:", error);
+    } finally {
+      setIsSummarising(false);
     }
   };
 
@@ -141,7 +159,7 @@ export default function DetailPage() {
           />
         )}
 
-        {data.content_type === "" && (
+        {data.content_type !== "note" && (
           <ItemDetail
             _id={data._id}
             title={data.title}
@@ -152,6 +170,7 @@ export default function DetailPage() {
             image_url={data.og_preview_image}
             handleSummary={handleSummary}
             summary={data.summary}
+            isSummarising={isSummarising}
           />
         )}
 
@@ -163,8 +182,12 @@ export default function DetailPage() {
             Update
           </Button>
 
-          <Button className="cursor-pointer" type="button">
-            Enrich Link
+          <Button
+            className="cursor-pointer"
+            onClick={handleSummary}
+            disabled={isSummarising}
+            type="button">
+            {isSummarising ? "Enriching…" : "Enrich Link"}
           </Button>
         </div>
 

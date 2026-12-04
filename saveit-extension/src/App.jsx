@@ -2,7 +2,6 @@ import {
   HashRouter as Router,
   Routes,
   Route,
-  useNavigate,
 } from "react-router-dom";
 import InitialPage from "./pages/InitialPage";
 import SuccessPage from "./pages/Success";
